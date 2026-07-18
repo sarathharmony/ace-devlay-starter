@@ -1,0 +1,37 @@
+{
+  "name": "@ace/devlay-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevLay Starter frontend — React + Vite with the DevLay overlay pre-mounted",
+  "type": "module",
+  "scripts": {
+    "predev": "true",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@acetoprod/devlay-oss": "^0.1.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.1",
+    "socket.io-client": "^4.7.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "dayjs": "^1.11.20",
+    "html2canvas": "^1.4.1",
+    "mermaid": "^11.12.3",
+    "react-markdown": "^10.1.0",
+    "style-to-js": "^1.1.21",
+    "style-to-object": "^1.0.10",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ace-devlay-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevLay Starter — a React app with the DevLay agent overlay + DevLay Master built in.",
+  "scripts": {
+    "dev": "pnpm --filter @ace/devlay-frontend run dev",
+    "dev:frontend": "pnpm --filter @ace/devlay-frontend run dev",
+    "build": "pnpm --filter @ace/devlay-frontend run build",
+    "build:frontend": "pnpm --filter @ace/devlay-frontend run build",
+    "typecheck": "pnpm --filter @ace/devlay-frontend run typecheck"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

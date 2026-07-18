@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ace-engine.dev/ace.schema.v3.json",
+  "version": 3,
+  "name": "devlay-starter",
+  "description": "DevLay Starter — a React + Vite app with the DevLay agent overlay and DevLay Master built in. Clone it, prompt the agent, ship features.",
+  "instance_init": {
+    "setup_script": "ace-setup.sh"
+  },
+  "stack": {
+    "languages": ["typescript"],
+    "framework": "react"
+  },
+  "domain": {
+    "managed": null,
+    "custom": null
+  },
+  "deployment_strategy": "progressive",
+  "cloud_resources": [],
+  "services": [
+    {
+      "name": "frontend",
+      "type": "static",
+      "language": "typescript",
+      "command": "pnpm run dev:frontend",
+      "build_command": "pnpm run build:frontend",
+      "port": 5173,
+      "env_file": "packages/frontend/.env",
+      "description": "React + Vite SPA with the DevLay overlay pre-mounted",
+      "env_keys": ["VITE_PORT", "VITE_DEVLAY_WS", "VITE_PLATFORM_WEB_URL"]
+    }
+  ],
+  "environments": {
+    "dev": {
+      "description": "Single collaborative VM for development, with the DevLay agent and DevLay Master enabled",
+      "auto": true
+    }
+  },
+  "env_vars": {
+    "frontend": {
+      "VITE_PORT": { "source": "static", "required": false },
+      "VITE_DEVLAY_WS": { "source": "derived", "required": false },
+      "VITE_PLATFORM_WEB_URL": { "source": "derived", "required": false }
+    }
+  }
+}
