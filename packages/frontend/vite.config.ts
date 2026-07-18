@@ -46,6 +46,16 @@ export default defineConfig({
         ws: true,
         rewrite: (path) => path.replace(/^\/gateway-api/, ''),
       },
+      // DevLay Master console. The engine serves it at /__master/ on :3002.
+      // On dev VMs the frontend often serves :80 directly (VITE_PORT=80, nginx
+      // disabled), so without this proxy the SPA catch-all would shadow
+      // /__master/ and return the app HTML. Proxying here makes Master reachable
+      // at <host>/__master/ regardless of whether nginx or Vite owns :80.
+      '/__master': {
+        target: process.env.VITE_GATEWAY_INTERNAL_URL || 'http://127.0.0.1:3002',
+        changeOrigin: true,
+        ws: true,
+      },
     },
     // When on port 80 (no nginx), HMR uses same port.
     hmr: process.env.VITE_HMR_PORT
